@@ -10,11 +10,10 @@ Pump::Pump(PumpMode m, double p, double ef, double h, double a){
     coefficient = a;
 }
 
-bool Pump::start(){
-    if(state == PumpState::Fault) return false;
+void Pump::start(){
+    if(state == PumpState::Fault) return;
 
     state = PumpState::Running;
-    return true;
 }
 
 void Pump::stop(){

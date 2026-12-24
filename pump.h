@@ -23,7 +23,7 @@ private:
 public:
     Pump(PumpMode m, double p, double ef, double h, double a);
 
-    bool start();
+    void start();
     void stop();
     void setFault();
     void clearFault();
