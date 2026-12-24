@@ -1,16 +1,22 @@
 #include "tank.h"
 
 Tank::Tank(double cap, double current, double min){
+    if(cap <= 0){
+        cap = 1;
+    }
     capacity = cap;
-    currentVolume = current;
+
+    if(min < 0){
+        min = 0;
+    }else if(min > cap){
+        min = cap;
+    }
     minVolume = min;
-    
-    if(capacity <= 0) capacity = 1;
-    
-    if(minVolume < 0) minVolume = 0;
-    
-    if(minVolume > capacity) minVolume = capacity;
-    
+
+    if(current <= min || current > cap){
+        current = cap;
+    }
+
     setVolume(current);
 }
 

@@ -11,9 +11,7 @@ Pump::Pump(PumpMode m, double p, double ef, double h, double a){
 }
 
 void Pump::start(){
-    if(state == PumpState::Fault) return;
-
-    state = PumpState::Running;
+    if(state != PumpState::Fault) state = PumpState::Running;
 }
 
 void Pump::stop(){
